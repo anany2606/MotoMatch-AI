@@ -1,0 +1,20 @@
+item_type,tier,name,example_brand,price_inr,price_usd,protection,styles,sold_in,ce_rated,source,last_verified
+helmet,value,Full-face helmet (ISI / ECE 22.06),Steelbird,3500,90,ECE 22.06 / ISI,all,IN,yes,estimate,2026-10-29
+helmet,value,Full-face helmet (DOT),Joe Rocket or Bell entry,0,110,DOT,all,US,yes,estimate,2026-10-29
+helmet,mid,Full-face helmet (ECE 22.06 / DOT),Shoei or AGV entry model,15000,300,ECE 22.06 / DOT,all,IN US,yes,estimate,2026-10-29
+helmet,premium,Full-face helmet (ECE 22.06 / DOT),Shoei or Arai flagship,45000,800,ECE 22.06 / DOT,all,IN US,yes,estimate,2026-10-29
+jacket,value,Textile jacket with CE armour,Rynox or Royal Enfield entry,4000,120,CE level 1 armour,commuter touring sports,IN,yes,estimate,2026-10-29
+jacket,value,Textile jacket with CE armour,Joe Rocket or Fly Racing entry,6000,150,CE level 1 armour,commuter touring sports,US,yes,estimate,2026-10-29
+jacket,mid,Leather or textile jacket with CE armour,Alpinestars or Dainese mid-range,15000,300,CE level 1 armour,sports touring adventure,IN US,yes,estimate,2026-10-29
+jacket,premium,Leather race jacket with CE level 2 armour,Dainese or Alpinestars flagship,40000,700,CE level 2 armour,sports,IN US,yes,estimate,2026-10-29
+pants,value,Armoured riding jeans or textile pants,Rynox entry,3000,80,CE level 1 knee and hip armour,commuter all,IN US,yes,estimate,2026-10-29
+pants,mid,Textile riding pants with armour,Alpinestars or Dainese mid-range,9000,180,CE level 1 armour,sports touring adventure,IN US,yes,estimate,2026-10-29
+pants,premium,Leather race pants with CE level 2 knee armour,Dainese or Alpinestars flagship,25000,450,CE level 2 armour,sports,IN US,yes,estimate,2026-10-29
+gloves,value,Riding gloves (CE rated),Local CE gloves,1200,30,CE level 1,all,IN US,yes,estimate,2026-10-29
+gloves,mid,Riding gloves (CE rated) with knuckle guards,Alpinestars or Held mid-range,4500,90,CE level 1 plus knuckle guard,sports touring adventure,IN US,yes,estimate,2026-10-29
+gloves,premium,Race gloves with CE level 2 protection,Dainese or Alpinestars flagship,12000,220,CE level 2,sports,IN US,yes,estimate,2026-10-29
+boots,value,Over-ankle riding boots (CE rated),Local CE boots,4000,100,CE level 1 ankle,all,IN US,yes,estimate,2026-10-29
+boots,mid,Waterproof touring boots (CE rated),Alpinestars or Sidi entry,12000,250,CE level 1 ankle,sports touring adventure,IN US,yes,estimate,2026-10-29
+boots,premium,Race boots (CE rated),Sidi or Alpinestars flagship,30000,550,CE level 2 ankle,sports,IN US,yes,estimate,2026-10-29
+back_protector,value,Back protector (CE level 1),Local CE protector,2000,50,CE level 1,sports adventure,IN US,yes,estimate,2026-10-29
+back_protector,mid,Back protector (CE level 2),Alpinestars or Dainese,6000,130,CE level 2,sports,IN US,yes,estimate,2026-10-29

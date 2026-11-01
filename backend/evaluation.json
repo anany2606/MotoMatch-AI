@@ -1,0 +1,141 @@
+{
+ "available": true,
+ "generated": "2026-10-25",
+ "train_rows": 12000,
+ "test_rows": 3000,
+ "model": {
+  "accuracy": 0.976,
+  "macro_f1": 0.9643,
+  "top3_accuracy": 0.9857,
+  "fresh_data_accuracy": 0.9696
+ },
+ "baselines": {
+  "always_most_common_class": 0.212,
+  "logistic_regression": 0.434,
+  "expert_rules_vs_noisy_labels": 0.9807
+ },
+ "by_country": {
+  "IN": 0.9778,
+  "US": 0.9729
+ },
+ "classes": [
+  "Adventure",
+  "Classic",
+  "Commuter",
+  "Cruiser",
+  "Naked",
+  "Scooter",
+  "Scrambler",
+  "Sports",
+  "Touring"
+ ],
+ "confusion_matrix": [
+  [
+   627,
+   1,
+   1,
+   1,
+   2,
+   0,
+   0,
+   3,
+   1
+  ],
+  [
+   1,
+   322,
+   1,
+   2,
+   1,
+   0,
+   0,
+   1,
+   0
+  ],
+  [
+   0,
+   2,
+   432,
+   1,
+   0,
+   3,
+   0,
+   0,
+   1
+  ],
+  [
+   1,
+   1,
+   1,
+   189,
+   0,
+   8,
+   0,
+   0,
+   0
+  ],
+  [
+   0,
+   0,
+   4,
+   3,
+   548,
+   0,
+   0,
+   1,
+   0
+  ],
+  [
+   3,
+   0,
+   1,
+   2,
+   1,
+   322,
+   0,
+   1,
+   0
+  ],
+  [
+   1,
+   0,
+   2,
+   1,
+   2,
+   1,
+   52,
+   2,
+   0
+  ],
+  [
+   1,
+   1,
+   0,
+   0,
+   2,
+   3,
+   0,
+   371,
+   0
+  ],
+  [
+   3,
+   0,
+   1,
+   0,
+   2,
+   0,
+   0,
+   1,
+   65
+  ]
+ ],
+ "constraints": {
+  "riders_tested": 400,
+  "no_bike_exists_for_filters": 163,
+  "failures_bike_existed_but_none_returned": 0,
+  "constraint_violations": 0,
+  "avg_ms_per_request": 7.8
+ },
+ "caveat": "Rider labels come from the same expert rules the model learned (plus 3% noise), so these scores show how well the model reproduces those rules, not real-world rider satisfaction. Real accuracy needs user feedback (use the thumbs buttons, then run retrain_with_feedback.py)."
+}

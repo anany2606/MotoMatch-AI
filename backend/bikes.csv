@@ -1,0 +1,98 @@
+model,brand,type,category,fuel,cc,hp,seat_mm,weight_kg,price_inr,price_usd,mileage_kmpl,range_km,last_verified,source
+Z650,Kawasaki,Motorcycle,Naked,Petrol,649.0,68.0,790,188,730000,8200,22,0,2026-10-24,estimate
+MT-07,Yamaha,Motorcycle,Naked,Petrol,689.0,73.0,805,184,0,8100,22,0,2026-10-24,estimate
+Street Triple R,Triumph,Motorcycle,Naked,Petrol,765.0,118.0,825,189,1100000,10700,18,0,2026-10-24,estimate
+Monster,Ducati,Motorcycle,Naked,Petrol,937.0,111.0,820,188,1290000,12000,18,0,2026-10-24,estimate
+Z900,Kawasaki,Motorcycle,Naked,Petrol,948.0,125.0,820,212,960000,9700,18,0,2026-10-24,estimate
+Duke 390,KTM,Motorcycle,Naked,Petrol,399.0,45.0,830,168,300000,5800,28,0,2026-10-24,estimate
+Speed 400,Triumph,Motorcycle,Naked,Petrol,398.0,40.0,790,176,240000,5000,28,0,2026-10-24,estimate
+Brutale 800,MV Agusta,Motorcycle,Naked,Petrol,798.0,140.0,830,175,2200000,15500,18,0,2026-10-24,estimate
+Ninja 400,Kawasaki,Motorcycle,Sports,Petrol,399.0,45.0,785,168,520000,5300,28,0,2026-10-24,estimate
+YZF-R7,Yamaha,Motorcycle,Sports,Petrol,689.0,73.0,835,188,900000,9000,22,0,2026-10-24,estimate
+Panigale V2,Ducati,Motorcycle,Sports,Petrol,955.0,155.0,840,200,1900000,17500,18,0,2026-10-24,estimate
+RS 660,Aprilia,Motorcycle,Sports,Petrol,659.0,100.0,820,183,1340000,10800,22,0,2026-10-24,estimate
+S 1000 RR,BMW Motorrad,Motorcycle,Sports,Petrol,999.0,205.0,824,197,2100000,17500,18,0,2026-10-24,estimate
+CBR650R,Honda (Premium),Motorcycle,Sports,Petrol,649.0,94.0,810,208,999000,9500,22,0,2026-10-24,estimate
+Daytona 660,Triumph,Motorcycle,Sports,Petrol,660.0,93.0,810,201,970000,9600,22,0,2026-10-24,estimate
+Rebel 500,Honda (Premium),Motorcycle,Cruiser,Petrol,471.0,46.0,690,190,0,6500,28,0,2026-10-24,estimate
+Iron 883,Harley-Davidson,Motorcycle,Cruiser,Petrol,883.0,50.0,760,256,0,10000,18,0,2026-10-24,estimate
+Fat Boy,Harley-Davidson,Motorcycle,Cruiser,Petrol,1868.0,94.0,675,317,2400000,21000,14,0,2026-10-24,estimate
+Scout,Indian Motorcycle,Motorcycle,Cruiser,Petrol,1133.0,100.0,649,254,1300000,13000,14,0,2026-10-24,estimate
+Bobber,Triumph,Motorcycle,Cruiser,Petrol,1200.0,77.0,690,237,1200000,14000,14,0,2026-10-24,estimate
+Meteor 350,Royal Enfield,Motorcycle,Cruiser,Petrol,349.0,20.0,765,191,205000,4800,35,0,2026-10-24,estimate
+G 310 GS,BMW Motorrad,Motorcycle,Adventure,Petrol,313.0,34.0,835,175,350000,5800,35,0,2026-10-24,estimate
+Himalayan 450,Royal Enfield,Motorcycle,Adventure,Petrol,452.0,40.0,825,196,285000,6000,28,0,2026-10-24,estimate
+Tiger 900,Triumph,Motorcycle,Adventure,Petrol,888.0,106.0,850,201,1400000,14000,18,0,2026-10-24,estimate
+R 1250 GS,BMW Motorrad,Motorcycle,Adventure,Petrol,1254.0,136.0,850,249,2200000,19500,14,0,2026-10-24,estimate
+Multistrada V2,Ducati,Motorcycle,Adventure,Petrol,937.0,113.0,840,223,1720000,16500,18,0,2026-10-24,estimate
+390 Adventure,KTM,Motorcycle,Adventure,Petrol,373.0,43.0,855,172,360000,6500,28,0,2026-10-24,estimate
+Transalp 750,Honda (Premium),Motorcycle,Adventure,Petrol,755.0,91.0,850,208,1099000,10500,18,0,2026-10-24,estimate
+Africa Twin,Honda (Premium),Motorcycle,Touring,Petrol,1084.0,101.0,850,226,1610000,15000,14,0,2026-10-24,estimate
+Road Glide,Harley-Davidson,Motorcycle,Touring,Petrol,1868.0,94.0,720,380,3800000,26000,14,0,2026-10-24,estimate
+K 1600 GT,BMW Motorrad,Motorcycle,Touring,Petrol,1649.0,160.0,810,334,0,25000,14,0,2026-10-24,estimate
+Ninja 1000SX,Kawasaki,Motorcycle,Touring,Petrol,1043.0,140.0,820,236,1350000,13000,14,0,2026-10-24,estimate
+Tracer 9 GT,Yamaha,Motorcycle,Touring,Petrol,890.0,119.0,810,220,0,14500,18,0,2026-10-24,estimate
+Scrambler 400X,Triumph,Motorcycle,Scrambler,Petrol,398.0,40.0,835,179,260000,5400,28,0,2026-10-24,estimate
+Scrambler Icon,Ducati,Motorcycle,Scrambler,Petrol,803.0,73.0,798,185,1090000,10500,18,0,2026-10-24,estimate
+Scrambler 900,Triumph,Motorcycle,Scrambler,Petrol,900.0,64.0,825,214,0,11500,18,0,2026-10-24,estimate
+Hunter 350,Royal Enfield,Motorcycle,Scrambler,Petrol,349.0,20.0,790,181,150000,4900,35,0,2026-10-24,estimate
+Interceptor 650,Royal Enfield,Motorcycle,Classic,Petrol,648.0,47.0,804,202,320000,6100,22,0,2026-10-24,estimate
+Speed Twin,Triumph,Motorcycle,Classic,Petrol,1200.0,97.0,807,196,1210000,13000,14,0,2026-10-24,estimate
+CB350,Honda (Premium),Motorcycle,Classic,Petrol,348.0,21.0,800,179,215000,0,35,0,2026-10-24,estimate
+V7,Moto Guzzi,Motorcycle,Classic,Petrol,853.0,65.0,780,218,0,9500,18,0,2026-10-24,estimate
+Bonneville T100,Triumph,Motorcycle,Classic,Petrol,900.0,64.0,790,213,950000,11500,18,0,2026-10-24,estimate
+Splendor Plus,Hero,Motorcycle,Commuter,Petrol,97.0,8.0,790,112,78000,0,55,0,2026-10-24,estimate
+HF Deluxe,Hero,Motorcycle,Commuter,Petrol,97.0,8.0,805,109,65000,0,55,0,2026-10-24,estimate
+Shine 125,Honda,Motorcycle,Commuter,Petrol,124.0,10.7,791,114,82000,0,55,0,2026-10-24,estimate
+Platina 110,Bajaj,Motorcycle,Commuter,Petrol,115.0,8.6,807,117,72000,0,55,0,2026-10-24,estimate
+Raider 125,TVS,Motorcycle,Commuter,Petrol,125.0,11.4,780,123,88000,0,55,0,2026-10-24,estimate
+Apache RTR 160 4V,TVS,Motorcycle,Naked,Petrol,160.0,17.6,800,145,125000,0,42,0,2026-10-24,estimate
+Pulsar N160,Bajaj,Motorcycle,Naked,Petrol,165.0,16.0,795,152,125000,0,42,0,2026-10-24,estimate
+Pulsar NS200,Bajaj,Motorcycle,Naked,Petrol,199.5,24.5,805,154,150000,0,42,0,2026-10-24,estimate
+Xtreme 160R 4V,Hero,Motorcycle,Naked,Petrol,163.0,16.9,795,144,135000,0,42,0,2026-10-24,estimate
+MT-15 V2,Yamaha,Motorcycle,Naked,Petrol,155.0,18.4,810,141,170000,0,42,0,2026-10-24,estimate
+Hornet 2.0,Honda,Motorcycle,Naked,Petrol,184.0,17.0,790,142,140000,0,42,0,2026-10-24,estimate
+Guerrilla 450,Royal Enfield,Motorcycle,Naked,Petrol,452.0,40.0,780,185,240000,0,28,0,2026-10-24,estimate
+R15 V4,Yamaha,Motorcycle,Sports,Petrol,155.0,18.4,815,142,185000,0,42,0,2026-10-24,estimate
+Gixxer SF 250,Suzuki,Motorcycle,Sports,Petrol,249.0,26.1,800,161,200000,0,35,0,2026-10-24,estimate
+Apache RR 310,TVS,Motorcycle,Sports,Petrol,312.0,34.0,810,174,275000,0,35,0,2026-10-24,estimate
+Classic 350,Royal Enfield,Motorcycle,Classic,Petrol,349.0,20.0,805,195,195000,0,35,0,2026-10-24,estimate
+Bullet 350,Royal Enfield,Motorcycle,Classic,Petrol,349.0,20.0,805,195,175000,0,35,0,2026-10-24,estimate
+Continental GT 650,Royal Enfield,Motorcycle,Classic,Petrol,648.0,47.0,793,214,340000,0,22,0,2026-10-24,estimate
+Jawa 42,Jawa,Motorcycle,Classic,Petrol,294.0,27.0,790,170,195000,0,35,0,2026-10-24,estimate
+X440,Harley-Davidson,Motorcycle,Classic,Petrol,440.0,27.0,805,190,240000,0,28,0,2026-10-24,estimate
+Super Meteor 650,Royal Enfield,Motorcycle,Cruiser,Petrol,648.0,47.0,740,241,360000,0,22,0,2026-10-24,estimate
+Scram 440,Royal Enfield,Motorcycle,Scrambler,Petrol,443.0,25.0,795,185,220000,0,28,0,2026-10-24,estimate
+Xpulse 200 4V,Hero,Motorcycle,Adventure,Petrol,199.6,19.0,825,154,160000,0,42,0,2026-10-24,estimate
+Activa 6G,Honda,Scooter,Scooter,Petrol,109.0,7.8,765,106,82000,0,48,0,2026-10-24,estimate
+Dio 110,Honda,Scooter,Scooter,Petrol,110.0,7.8,765,103,80000,0,48,0,2026-10-24,estimate
+Jupiter 110,TVS,Scooter,Scooter,Petrol,113.0,7.9,770,105,78000,0,48,0,2026-10-24,estimate
+Access 125,Suzuki,Scooter,Scooter,Petrol,124.0,8.3,773,106,82000,0,48,0,2026-10-24,estimate
+Ntorq 125,TVS,Scooter,Scooter,Petrol,125.0,9.4,770,118,90000,0,48,0,2026-10-24,estimate
+Fascino 125,Yamaha,Scooter,Scooter,Petrol,125.0,8.2,780,99,82000,0,48,0,2026-10-24,estimate
+Maestro Edge 125,Hero,Scooter,Scooter,Petrol,124.0,9.0,770,112,85000,0,48,0,2026-10-24,estimate
+Burgman Street 125,Suzuki,Scooter,Scooter,Petrol,125.0,8.6,780,110,95000,0,48,0,2026-10-24,estimate
+Aerox 155,Yamaha,Scooter,Scooter,Petrol,155.0,15.0,790,126,150000,0,38,0,2026-10-24,estimate
+Ather 450X,Ather,Scooter,Scooter,Electric,0.0,8.7,780,111,155000,0,0,105,2026-10-24,estimate
+Ola S1 X,Ola Electric,Scooter,Scooter,Electric,0.0,8.0,792,116,100000,0,0,90,2026-10-24,estimate
+iQube,TVS,Scooter,Scooter,Electric,0.0,6.0,770,118,145000,0,0,100,2026-10-24,estimate
+Chetak,Bajaj,Scooter,Scooter,Electric,0.0,5.6,760,134,125000,0,0,100,2026-10-24,estimate
+Apache RTR 160 2V,TVS,Motorcycle,Naked,Petrol,159.7,16.0,790,137,113000,0,45,0,2026-10-29,estimate
+Apache RTR 180,TVS,Motorcycle,Naked,Petrol,177.4,17.3,790,140,132000,0,40,0,2026-10-29,estimate
+Apache RTR 200 4V,TVS,Motorcycle,Naked,Petrol,197.8,20.5,800,152,151000,0,38,0,2026-10-29,estimate
+Apache RTR 165 RP,TVS,Motorcycle,Naked,Petrol,164.9,17.8,800,148,148000,0,38,0,2026-10-29,estimate
+Apache RTR 310,TVS,Motorcycle,Naked,Petrol,312.2,35.6,800,169,249000,0,35,0,2026-10-29,estimate
+CB Hornet 160R,Honda,Motorcycle,Naked,Petrol,162.7,15.0,790,142,108000,0,42,0,2026-10-29,estimate
+CB750 Hornet,Honda (Premium),Motorcycle,Naked,Petrol,755.0,90.0,795,190,890000,9500,22,0,2026-10-29,estimate
+CB1000 Hornet,Honda (Premium),Motorcycle,Naked,Petrol,1000.0,155.0,809,211,1350000,12000,18,0,2026-10-29,estimate
+Goan Classic 350,Royal Enfield,Motorcycle,Classic,Petrol,349.0,20.2,805,195,225000,0,35,0,2026-10-29,estimate
+Classic 650,Royal Enfield,Motorcycle,Classic,Petrol,648.0,47.0,800,225,345000,6800,25,0,2026-10-29,estimate
+Shotgun 650,Royal Enfield,Motorcycle,Cruiser,Petrol,648.0,47.0,770,218,364000,7200,22,0,2026-10-29,estimate
+Bear 650,Royal Enfield,Motorcycle,Adventure,Petrol,648.0,47.0,830,216,332000,7000,25,0,2026-10-29,estimate
+Himalayan 411,Royal Enfield,Motorcycle,Adventure,Petrol,411.0,24.3,800,199,230000,0,32,0,2026-10-29,estimate
+Scram 411,Royal Enfield,Motorcycle,Scrambler,Petrol,411.0,24.3,795,185,215000,0,32,0,2026-10-29,estimate
+Xtreme 125R,Hero,Motorcycle,Naked,Petrol,124.7,11.4,790,136,99500,0,50,0,2026-10-29,estimate
+Xtreme 160R,Hero,Motorcycle,Naked,Petrol,163.2,15.0,790,140,119000,0,45,0,2026-10-29,estimate
+Xtreme 200S,Hero,Motorcycle,Sports,Petrol,199.6,18.0,795,155,140000,0,40,0,2026-10-29,estimate
+Xtreme 200R,Hero,Motorcycle,Naked,Petrol,199.6,18.4,795,150,145000,0,40,0,2026-10-29,estimate
+Xtreme 250R,Hero,Motorcycle,Naked,Petrol,249.0,28.6,800,156,181000,0,35,0,2026-10-29,estimate

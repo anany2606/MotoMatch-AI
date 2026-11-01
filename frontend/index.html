@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>MotoMatch AI - bikes, scooters and riding gear</title><meta name="description" content="AI bike and scooter recommendations with skill-gap coaching, ownership cost and riding-gear advice.">
+<meta name="theme-color" content="#0a0a0a"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="features.css">
+</head><body>
+<div class="scene" aria-hidden="true"><canvas id="bg3d"></canvas><div class="road"></div></div>
+<a class="skip" href="#main">Skip to content</a>
+<div id="offline" class="banner" role="status" hidden></div>
+<header>
+ <div class="logo">MOTO<b>MATCH</b> <span>AI</span></div>
+ <div class="right">
+  <select id="lang" aria-label="Language"></select>
+  <button id="theme" class="icon" aria-label="Switch Ducati dark and BMW light themes" title="Ducati dark / BMW light">◐</button>
+  <select id="cty" aria-label="Country"></select>
+ </div>
+ <nav id="nav" aria-label="Main" hidden>
+  <button data-t="hub">Home</button>
+  <button data-t="find" data-i18n="find"></button><button data-t="budgetpage" data-i18n="budget_tab"></button><button data-t="search" data-i18n="search"></button>
+  <button data-t="compare"><span data-i18n="compare"></span> <span id="cbadge" class="badge"></span></button><button data-t="saved" data-i18n="saved"></button><button data-t="hist" data-i18n="history"></button>
+  <button data-t="gear">Riding gear</button><button data-t="launches">Hot launches</button>
+  <button data-t="account" data-i18n="account"></button>
+  <button data-t="insights" class="adm" data-i18n="insights" hidden></button><button data-t="admin" class="adm" hidden>Admin</button>
+ </nav>
+</header>
+<main id="main">
+<section id="auth" class="card" aria-labelledby="authh">
+ <h1 id="authh" tabindex="-1" data-i18n="welcome"></h1><p class="sub">MotoMatch AI</p>
+ <div class="tabs"><button id="tl" class="on" data-i18n="login"></button><button id="tr" data-i18n="register"></button></div>
+ <label class="vh" for="u" data-i18n="username"></label><input id="u" data-i18n-ph="username" autocomplete="username" maxlength="30">
+ <label class="vh" for="p" data-i18n="password"></label><input id="p" type="password" data-i18n-ph="password" autocomplete="current-password" maxlength="128">
+ <label class="vh" for="em" data-i18n="email_opt"></label><input id="em" type="email" data-i18n-ph="email_opt" autocomplete="email" hidden>
+ <label class="show"><input type="checkbox" id="sp"> <span data-i18n="show_pw"></span></label>
+ <button class="go" id="authgo" data-i18n="login"></button><p class="err" id="aerr" role="alert"></p>
+ <button class="link" id="forgotbtn" data-i18n="forgot"></button>
+ <div id="forgotbox" hidden>
+  <input id="fid" placeholder="Username or email" aria-label="Username or email"><button class="go ghost" id="fsend">Send reset link</button>
+  <input id="rtok" placeholder="Reset code from the email link" aria-label="Reset code"><input id="rpw" type="password" placeholder="New password" aria-label="New password" autocomplete="new-password">
+  <button class="go ghost" id="rgo">Set new password</button><p class="sub" id="fmsg" role="status"></p>
+ </div>
+</section>
+
+<section id="hub" hidden aria-labelledby="hubh">
+ <div class="card hero"><h1 id="hubh" tabindex="-1">What are you looking for today?</h1><p class="sub">Pick a page. Bikes and riding gear each have their own budget.</p>
+  <p id="ann" class="warnbox" role="status" hidden></p></div>
+ <div class="hubgrid">
+  <button class="hubcard" data-go="find"><span class="hubic">🏍️</span><b>Bikes and scooters</b><small>Match me to bikes using my profile, or browse everything in my budget.</small></button>
+  <button class="hubcard" data-go="gear"><span class="hubic">🧤</span><b>Riding gear</b><small>Helmet, jacket, pants, gloves and boots that fit my budget and riding style.</small></button>
+  <button class="hubcard" data-go="launches"><span class="hubic">🔥</span><b>Hot launches</b><small>New bike launches and personal reviews. React and comment.</small></button>
+ </div>
+</section>
+
+<section id="find" hidden aria-labelledby="findh">
+ <form class="card" id="f"><h2 id="findh" tabindex="-1" data-i18n="tell_us"></h2>
+  <div class="grid">
+   <label><span data-i18n="height"></span> <output id="oh">170</output> cm<input type="range" id="height" min="145" max="200" value="170"></label>
+   <label><span data-i18n="weight"></span> <output id="ow">70</output> kg<input type="range" id="weight" min="40" max="130" value="70"></label>
+   <label><span data-i18n="experience"></span> <output id="oe">0</output> yrs<input type="range" id="experience" min="0" max="20" value="0"></label>
+   <label><span data-i18n="budget"></span> <output id="ob"></output><input type="range" id="budget"></label>
+   <label><span data-i18n="daily_km"></span> <output id="od">20</output> km<input type="range" id="daily_km" min="2" max="150" value="20"></label>
+   <label><span data-i18n="use"></span><select id="use"><option value="commute" data-i18n="u_commute"></option><option value="touring" data-i18n="u_touring"></option><option value="track" data-i18n="u_track"></option><option value="offroad" data-i18n="u_offroad"></option><option value="mixed" data-i18n="u_mixed"></option></select></label>
+   <label><span data-i18n="style"></span><select id="style"><option value="upright" data-i18n="s_upright"></option><option value="relaxed" data-i18n="s_relaxed"></option><option value="sporty" data-i18n="s_sporty"></option></select></label>
+   <label><span data-i18n="road"></span><select id="road"><option value="city" data-i18n="r_city"></option><option value="highway" data-i18n="r_highway"></option><option value="hills" data-i18n="r_hills"></option></select></label>
+   <label><span data-i18n="licence"></span><select id="license"><option value="any" data-i18n="l_any"></option><option value="gearless" data-i18n="l_gearless"></option><option value="geared" data-i18n="l_geared"></option></select></label>
+   <label><span data-i18n="powertrain"></span><select id="powertrain"><option value="any" data-i18n="p_any"></option><option value="petrol" data-i18n="p_petrol"></option><option value="electric" data-i18n="p_electric"></option></select></label>
+   <label class="chk"><input type="checkbox" id="pillion"> <span data-i18n="pillion"></span></label>
+  </div>
+  <button class="go" id="gobtn" data-i18n="find_btn"></button><p class="err" id="ferr" role="alert"></p>
+ </form><div id="res" class="results" aria-live="polite"></div>
+</section>
+
+<section id="budgetpage" hidden aria-labelledby="budh">
+ <div class="card"><h2 id="budh" tabindex="-1" data-i18n="budget_only"></h2>
+  <p class="sub" data-i18n="budget_lead"></p>
+  <div class="presets" id="bpresets"></div>
+  <div class="grid">
+   <label><span data-i18n="budget_min"></span> <output id="omin"></output><input type="range" id="bmin"></label>
+   <label><span data-i18n="budget_max"></span> <output id="omax"></output><input type="range" id="bmax"></label>
+  </div>
+  <div class="grid manual">
+   <label>Min budget (type it)<input type="number" id="bminv" min="0" step="1000" inputmode="numeric"></label>
+   <label>Max budget (type it)<input type="number" id="bmaxv" min="0" step="1000" inputmode="numeric"></label>
+  </div>
+  <button class="go" id="bgo" data-i18n="budget_go">Show bikes in this budget</button><p class="err" id="berr" role="alert"></p>
+  <p class="sub" id="bcount" role="status"></p>
+ </div>
+ <div id="blist" class="results" aria-live="polite"></div>
+</section>
+
+<section id="search" hidden aria-labelledby="searchh">
+ <div class="card"><h2 id="searchh" tabindex="-1" data-i18n="search"></h2><p class="sub" id="prof"></p>
+  <input id="q" type="search" data-i18n-ph="search_ph" aria-label="Search bikes" autocomplete="off">
+  <div class="filters"><select id="fcat" aria-label="Category"><option value="">All categories</option></select><select id="ffuel" aria-label="Fuel"><option value="">Petrol + Electric</option><option value="Petrol">Petrol</option><option value="Electric">Electric</option></select></div>
+  <div id="sl" class="slist"></div></div>
+ <div id="sg" aria-live="polite"></div>
+</section>
+
+<section id="gear" hidden aria-labelledby="gearh"><div class="card"><h2 id="gearh" tabindex="-1">Riding gear within my budget</h2>
+  <p class="sub">Gear has its own budget, separate from the bike budget. Prices are estimates; use the links to confirm stock.</p>
+  <div class="presets" id="gpresets"></div>
+  <div class="grid">
+   <label>Gear budget (type it)<input type="number" id="gbud" min="0" step="500" inputmode="numeric"></label>
+   <label><span>Budget slider</span> <output id="ogb"></output><input type="range" id="gbudr"></label>
+   <label>Riding style<select id="gstyle"><option value="commuter">City commuting</option><option value="sports">Sports and track</option><option value="touring">Touring</option><option value="adventure">Adventure</option></select></label>
+   <label>City (optional, for local stores)<input id="gcity" maxlength="60" autocomplete="address-level2" placeholder="e.g. Bengaluru"></label>
+  </div>
+  <button class="go" id="ggo">Build my kit</button><p class="err" id="gerr" role="alert"></p>
+</div>
+ <div id="gkit" class="results" aria-live="polite"></div></section>
+<section id="launches" hidden aria-labelledby="launchh"><div class="card"><h2 id="launchh" tabindex="-1">Hot launches</h2><p class="sub">New bike launches and personal reviews from the MotoMatch team. Members can react and comment.</p></div>
+ <div class="card composer adm" id="composer" hidden><h3 class="sec">New post (admin)</h3>
+  <div class="grid"><label>Type<select id="ptag"><option value="launch">Bike launch</option><option value="review">Personal review</option></select></label>
+  <label>Bike (optional)<select id="pbike"><option value="">No bike tag</option></select></label></div>
+  <label>Title<input id="ptitle" maxlength="120" placeholder="e.g. TVS Apache RTR 160 4V gets new colours"></label>
+  <label>Message<textarea id="pbody" rows="5" maxlength="2000" placeholder="What is new, and what did you think of it after riding?"></textarea></label>
+  <button class="go" id="ppost">Publish post</button><p class="err" id="perr" role="alert"></p></div>
+ <div id="feed" aria-live="polite"></div></section>
+<section id="compare" hidden aria-labelledby="cmph"><div class="card"><h2 id="cmph" tabindex="-1" data-i18n="compare"></h2><p class="sub" id="cmphint"></p><div id="cmpout"></div></div></section>
+<section id="saved" hidden aria-labelledby="savedh"><div class="card"><h2 id="savedh" tabindex="-1" data-i18n="saved"></h2><div id="svl"></div><button class="go ghost" id="shareall" hidden data-i18n="share"></button></div></section>
+<section id="hist" hidden aria-labelledby="histh"><div class="card"><h2 id="histh" tabindex="-1" data-i18n="history"></h2><div id="hl"></div><button class="go ghost" id="clearh" hidden>Clear history</button></div></section>
+<section id="insights" hidden aria-labelledby="insh"><div class="card"><h2 id="insh" tabindex="-1" data-i18n="insights"></h2><div id="insout"></div></div></section>
+<section id="admin" hidden aria-labelledby="admh"><div class="card"><h2 id="admh" tabindex="-1">Admin settings</h2><p class="sub">These settings apply to every user of the app. Only admins can see this page.</p>
+ <label>Announcement shown on Home (leave empty for none)<input id="aann" maxlength="200"></label>
+ <label class="chk"><input type="checkbox" id="ahot"> <span>Show the Hot launches page</span></label>
+ <label class="chk"><input type="checkbox" id="agear"> <span>Turn on riding gear recommendations</span></label>
+ <button class="go" id="asave">Save settings</button><p class="sub" id="amsg" role="status"></p></div></section>
+<section id="account" hidden aria-labelledby="acch"><div class="card"><h2 id="acch" tabindex="-1" data-i18n="account"></h2><p id="me" class="sub"></p>
+ <div class="acts"><button class="go ghost" id="exp" data-i18n="export"></button><button class="go ghost" id="lall" data-i18n="logout_all"></button><button class="go ghost" id="out" data-i18n="logout"></button><button class="go ghost" id="inst" hidden>Install app</button></div>
+ <h3 class="sec">Notifications</h3>
+ <label class="chk"><input type="checkbox" id="ntf"> <span>Notify me about new hot launches and reviews</span></label>
+ <p class="sub" id="ntfmsg" role="status"></p>
+ <h3 class="sec">Change password</h3>
+ <p class="sub">8+ characters with at least one letter and one number. Changing it signs out your other devices.</p>
+ <input id="cpw" type="password" placeholder="Current password" aria-label="Current password" autocomplete="current-password">
+ <input id="npw" type="password" placeholder="New password" aria-label="New password" autocomplete="new-password">
+ <input id="npw2" type="password" placeholder="Repeat new password" aria-label="Repeat new password" autocomplete="new-password">
+ <button class="go ghost" id="pwgo">Change password</button><p class="err" id="pwerr" role="alert"></p><p class="sub" id="pwmsg" role="status"></p>
+ <h3 class="sec">Danger zone</h3><input id="dpw" type="password" placeholder="Confirm your password" aria-label="Confirm password" autocomplete="current-password"><button class="go danger" id="del" data-i18n="delete_acc"></button><p class="err" id="derr" role="alert"></p>
+ <h3 class="sec" data-i18n="ux_title"></h3>
+ <p class="sub" data-i18n="ux_hint"></p>
+ <label><span data-i18n="ux_rating"></span>
+  <select id="uxrate"><option value="5">5</option><option value="4">4</option><option value="3">3</option><option value="2">2</option><option value="1">1</option></select>
+ </label>
+ <label><span data-i18n="ux_comment"></span><input id="uxnote" maxlength="500" data-i18n-ph="ux_ph"></label>
+ <button class="go ghost" id="uxsend" data-i18n="ux_send"></button>
+ <p class="sub"><a href="privacy.html">Privacy policy</a> &middot; <a href="docs" target="_blank" rel="noopener">API docs</a></p></div></section>
+</main>
+<div id="onb" class="modal" role="dialog" aria-modal="true" aria-labelledby="obt" hidden><div class="card"><h2 id="obt">MotoMatch AI</h2><p id="obp"></p><div class="acts"><button class="go ghost" id="obskip" data-i18n="skip"></button><button class="go" id="obnext" data-i18n="next"></button></div></div></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="config.js"></script><script src="money.js"></script><script src="app.js"></script><script src="pages.js"></script></body></html>

@@ -1,0 +1,1 @@
+{ "appId": "com.yourname.motomatch", "appName": "MotoMatch AI", "webDir": "frontend", "server": { "androidScheme": "https" } }

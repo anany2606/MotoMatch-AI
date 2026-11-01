@@ -1,0 +1,34 @@
+/* v3 additions: home hub, gear, hot launches, admin, account settings, 3D background */
+.scene canvas{position:absolute;inset:0;width:100%;height:100%;opacity:.5}
+.hero h1{margin:0 0 6px;font-size:1.6rem}
+.hubgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-bottom:20px}
+.hubcard{display:flex;flex-direction:column;align-items:flex-start;gap:8px;text-align:left;padding:22px;border-radius:16px;border:1px solid var(--line);background:var(--card);color:var(--txt);cursor:pointer;box-shadow:0 10px 40px #0005;font:inherit;transition:transform .2s ease,border-color .2s ease}
+.hubcard:hover,.hubcard:focus-visible{transform:translateY(-3px);border-color:var(--red)}
+.hubcard b{font-size:1.15rem}.hubcard small{color:var(--mut);line-height:1.45}
+.hubic{font-size:2rem;line-height:1}
+.pill{display:inline-block;padding:3px 10px;border-radius:999px;border:1px solid var(--line);font-size:.78rem;color:var(--mut);margin-right:6px;margin-bottom:4px}
+.okp,.okt{color:#4ade80;border-color:#4ade80}.badp,.badt{color:#ff6b6b;border-color:#ff6b6b}
+:root[data-theme=light] .okp,:root[data-theme=light] .okt{color:#0a5c25;border-color:#0a5c25}
+:root[data-theme=light] .badp,:root[data-theme=light] .badt{color:#9b0f08;border-color:#9b0f08}
+.manual{margin-top:4px}
+.gear-sum .tiles div b{font-size:1.15rem}
+.gear-item h3{margin:6px 0}
+.gear-head{display:flex;flex-wrap:wrap;gap:4px}
+.links{font-size:.9rem}.links a{color:var(--red)}
+.post{padding:18px}
+.post-head{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.post-head>div{flex:1;min-width:140px}.post-head small{display:block;color:var(--mut)}
+.avatar{width:42px;height:42px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-weight:700}
+.post-body{white-space:pre-wrap;line-height:1.5}
+.reacts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;align-items:center}
+.reacts button{background:var(--soft);color:var(--txt);border:1px solid var(--line);border-radius:999px;padding:6px 12px;cursor:pointer;font:inherit;font-size:.9rem}
+.reacts button.on{border-color:var(--red);box-shadow:0 0 0 1px var(--red) inset}
+.reacts small{color:var(--mut)}
+.danger-s{margin-left:auto;background:none!important;color:#ff6b6b!important;border-color:#ff6b6b!important}
+.comments{margin-top:10px}.comments summary{cursor:pointer;color:var(--mut);font-size:.92rem}
+.comment{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
+.comment p{margin:4px 0 0;white-space:pre-wrap}
+.cform{display:flex;gap:8px;margin-top:8px}.cform input{flex:1}
+.composer textarea{width:100%;background:var(--field);color:var(--txt);border:1px solid var(--line);border-radius:10px;padding:10px;font:inherit;margin-top:4px}
+textarea{width:100%;background:var(--field);color:var(--txt);border:1px solid var(--line);border-radius:10px;padding:10px;font:inherit}
+#gbud,#gbudr,#gcity,#aann,#ptitle{width:100%}

@@ -1,0 +1,1042 @@
+{
+ "openapi": "3.0.3",
+ "info": {
+  "title": "MotoMatch AI API",
+  "version": "2.0",
+  "description": "Bike recommendation, skill-gap and ownership-cost API for India and the USA."
+ },
+ "components": {
+  "securitySchemes": {
+   "bearer": {
+    "type": "http",
+    "scheme": "bearer"
+   }
+  }
+ },
+ "paths": {
+  "/api/register": {
+   "post": {
+    "summary": "Create an account (username, password 8+ chars with letter+number, optional email)",
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "400": {
+      "description": "Invalid input"
+     }
+    },
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "username": {
+          "type": "string"
+         },
+         "password": {
+          "type": "string"
+         },
+         "email": {
+          "type": "string"
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/login": {
+   "post": {
+    "summary": "Log in, returns a bearer token. Rate-limited: 5 failures/15 min",
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "400": {
+      "description": "Invalid input"
+     }
+    },
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "username": {
+          "type": "string"
+         },
+         "password": {
+          "type": "string"
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/forgot": {
+   "post": {
+    "summary": "Request a password-reset email",
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "400": {
+      "description": "Invalid input"
+     }
+    },
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "identifier": {
+          "type": "string"
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/reset": {
+   "post": {
+    "summary": "Set a new password with the emailed token",
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "400": {
+      "description": "Invalid input"
+     }
+    },
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "token": {
+          "type": "string"
+         },
+         "password": {
+          "type": "string"
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/logout-all": {
+   "post": {
+    "summary": "Sign out every device (returns a fresh token for this one)",
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "400": {
+      "description": "Invalid input"
+     },
+     "401": {
+      "description": "Login required"
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ]
+   }
+  },
+  "/api/me": {
+   "get": {
+    "summary": "Current user",
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "400": {
+      "description": "Invalid input"
+     },
+     "401": {
+      "description": "Login required"
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ]
+   },
+   "delete": {
+    "summary": "Delete the account and all data (body: password)",
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "400": {
+      "description": "Invalid input"
+     },
+     "401": {
+      "description": "Login required"
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "password": {
+          "type": "string"
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/me/export": {
+   "get": {
+    "summary": "Download all personal data (JSON)",
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "400": {
+      "description": "Invalid input"
+     },
+     "401": {
+      "description": "Login required"
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ]
+   }
+  },
+  "/api/recommend": {
+   "post": {
+    "summary": "Recommend bikes for a rider profile",
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "400": {
+      "description": "Invalid input"
+     },
+     "401": {
+      "description": "Login required"
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "country": {
+          "type": "string",
+          "enum": [
+           "IN",
+           "US"
+          ]
+         },
+         "height": {
+          "type": "number"
+         },
+         "weight": {
+          "type": "number"
+         },
+         "experience": {
+          "type": "integer"
+         },
+         "budget": {
+          "type": "number"
+         },
+         "use": {
+          "type": "string",
+          "enum": [
+           "commute",
+           "touring",
+           "track",
+           "offroad",
+           "mixed"
+          ]
+         },
+         "style": {
+          "type": "string",
+          "enum": [
+           "relaxed",
+           "upright",
+           "sporty"
+          ]
+         },
+         "pillion": {
+          "type": "boolean"
+         },
+         "daily_km": {
+          "type": "integer"
+         },
+         "road": {
+          "type": "string",
+          "enum": [
+           "city",
+           "highway",
+           "hills"
+          ]
+         },
+         "license": {
+          "type": "string",
+          "enum": [
+           "any",
+           "gearless",
+           "geared"
+          ]
+         },
+         "powertrain": {
+          "type": "string",
+          "enum": [
+           "any",
+           "petrol",
+           "electric"
+          ]
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/budget-bikes": {
+   "get": {
+    "summary": "List bikes in a min/max price band (query: country, min, max). Returns 15+ in the 1\u20133 lakh India band.",
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "400": {
+      "description": "Invalid input"
+     },
+     "401": {
+      "description": "Login required"
+     },
+     "404": {
+      "description": "None in range"
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ]
+   }
+  },
+  "/api/ux-feedback": {
+   "post": {
+    "summary": "Star rating and comment on the app experience",
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "400": {
+      "description": "Invalid input"
+     },
+     "401": {
+      "description": "Login required"
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ]
+   }
+  },
+  "/api/bikes": {
+   "get": {
+    "summary": "Search the catalogue (q, country, category, type, fuel)",
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "400": {
+      "description": "Invalid input"
+     },
+     "401": {
+      "description": "Login required"
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ]
+   }
+  },
+  "/api/skillgap": {
+   "post": {
+    "summary": "Skill gap, learning roadmap, cost and fit for one bike (profile + model)",
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "400": {
+      "description": "Invalid input"
+     },
+     "401": {
+      "description": "Login required"
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "country": {
+          "type": "string",
+          "enum": [
+           "IN",
+           "US"
+          ]
+         },
+         "height": {
+          "type": "number"
+         },
+         "weight": {
+          "type": "number"
+         },
+         "experience": {
+          "type": "integer"
+         },
+         "budget": {
+          "type": "number"
+         },
+         "use": {
+          "type": "string",
+          "enum": [
+           "commute",
+           "touring",
+           "track",
+           "offroad",
+           "mixed"
+          ]
+         },
+         "style": {
+          "type": "string",
+          "enum": [
+           "relaxed",
+           "upright",
+           "sporty"
+          ]
+         },
+         "pillion": {
+          "type": "boolean"
+         },
+         "daily_km": {
+          "type": "integer"
+         },
+         "road": {
+          "type": "string",
+          "enum": [
+           "city",
+           "highway",
+           "hills"
+          ]
+         },
+         "license": {
+          "type": "string",
+          "enum": [
+           "any",
+           "gearless",
+           "geared"
+          ]
+         },
+         "powertrain": {
+          "type": "string",
+          "enum": [
+           "any",
+           "petrol",
+           "electric"
+          ]
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/compare": {
+   "post": {
+    "summary": "Compare 2-3 bikes for a rider profile (profile + models[])",
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "400": {
+      "description": "Invalid input"
+     },
+     "401": {
+      "description": "Login required"
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "country": {
+          "type": "string",
+          "enum": [
+           "IN",
+           "US"
+          ]
+         },
+         "height": {
+          "type": "number"
+         },
+         "weight": {
+          "type": "number"
+         },
+         "experience": {
+          "type": "integer"
+         },
+         "budget": {
+          "type": "number"
+         },
+         "use": {
+          "type": "string",
+          "enum": [
+           "commute",
+           "touring",
+           "track",
+           "offroad",
+           "mixed"
+          ]
+         },
+         "style": {
+          "type": "string",
+          "enum": [
+           "relaxed",
+           "upright",
+           "sporty"
+          ]
+         },
+         "pillion": {
+          "type": "boolean"
+         },
+         "daily_km": {
+          "type": "integer"
+         },
+         "road": {
+          "type": "string",
+          "enum": [
+           "city",
+           "highway",
+           "hills"
+          ]
+         },
+         "license": {
+          "type": "string",
+          "enum": [
+           "any",
+           "gearless",
+           "geared"
+          ]
+         },
+         "powertrain": {
+          "type": "string",
+          "enum": [
+           "any",
+           "petrol",
+           "electric"
+          ]
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/wishlist": {
+   "get": {
+    "summary": "Saved bikes for a country",
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "400": {
+      "description": "Invalid input"
+     },
+     "401": {
+      "description": "Login required"
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ]
+   },
+   "post": {
+    "summary": "Save a bike (model, country)",
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "400": {
+      "description": "Invalid input"
+     },
+     "401": {
+      "description": "Login required"
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "model": {
+          "type": "string"
+         },
+         "country": {
+          "type": "string"
+         }
+        }
+       }
+      }
+     }
+    }
+   },
+   "delete": {
+    "summary": "Remove a saved bike (query: model, country)",
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "400": {
+      "description": "Invalid input"
+     },
+     "401": {
+      "description": "Login required"
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ]
+   }
+  },
+  "/api/feedback": {
+   "post": {
+    "summary": "Thumbs up/down on a suggestion (model, helpful, optional inputs)",
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "400": {
+      "description": "Invalid input"
+     },
+     "401": {
+      "description": "Login required"
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "model": {
+          "type": "string"
+         },
+         "helpful": {
+          "type": "boolean"
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/event": {
+   "post": {
+    "summary": "Record a usage event",
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "400": {
+      "description": "Invalid input"
+     },
+     "401": {
+      "description": "Login required"
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "name": {
+          "type": "string"
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/history": {
+   "get": {
+    "summary": "Previous searches",
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "400": {
+      "description": "Invalid input"
+     },
+     "401": {
+      "description": "Login required"
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ]
+   },
+   "delete": {
+    "summary": "Clear history (optional query id)",
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "400": {
+      "description": "Invalid input"
+     },
+     "401": {
+      "description": "Login required"
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ]
+   }
+  },
+  "/api/config": {
+   "get": {
+    "summary": "Countries, currencies and budget ranges",
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "400": {
+      "description": "Invalid input"
+     }
+    }
+   }
+  },
+  "/api/evaluation": {
+   "get": {
+    "summary": "Model evaluation and feedback statistics",
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "400": {
+      "description": "Invalid input"
+     }
+    }
+   }
+  },
+  "/api/health": {
+   "get": {
+    "summary": "Health check",
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "400": {
+      "description": "Invalid input"
+     }
+    }
+   }
+  },
+  "/api/me/password": {
+   "post": {
+    "summary": "change password",
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "401": {
+      "description": "Login required"
+     }
+    },
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object"
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/me/settings": {
+   "post": {
+    "summary": "my settings",
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "401": {
+      "description": "Login required"
+     }
+    },
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object"
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/settings": {
+   "get": {
+    "summary": "public settings",
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "401": {
+      "description": "Login required"
+     }
+    }
+   }
+  },
+  "/api/admin/settings": {
+   "get": {
+    "summary": "admin settings get",
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "401": {
+      "description": "Login required"
+     }
+    }
+   },
+   "post": {
+    "summary": "admin settings set",
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "401": {
+      "description": "Login required"
+     }
+    },
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object"
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/posts": {
+   "get": {
+    "summary": "posts list",
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "401": {
+      "description": "Login required"
+     }
+    }
+   },
+   "post": {
+    "summary": "posts create",
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "401": {
+      "description": "Login required"
+     }
+    },
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object"
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/posts/<int:pid>": {
+   "delete": {
+    "summary": "posts delete",
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "401": {
+      "description": "Login required"
+     }
+    }
+   }
+  },
+  "/api/posts/<int:pid>/react": {
+   "post": {
+    "summary": "posts react",
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "401": {
+      "description": "Login required"
+     }
+    },
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object"
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/posts/<int:pid>/comments": {
+   "get": {
+    "summary": "comments list",
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "401": {
+      "description": "Login required"
+     }
+    }
+   },
+   "post": {
+    "summary": "comments add",
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "401": {
+      "description": "Login required"
+     }
+    },
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object"
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/comments/<int:cid>": {
+   "delete": {
+    "summary": "comments delete",
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "401": {
+      "description": "Login required"
+     }
+    }
+   }
+  },
+  "/api/gear": {
+   "get": {
+    "summary": "gear plan",
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "401": {
+      "description": "Login required"
+     }
+    }
+   }
+  }
+ }
+}
